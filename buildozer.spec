@@ -8,7 +8,7 @@ source.include_exts = py,ttf
 source.include_patterns = fonts/*
 
 version = 1.0.0
-requirements = python3,kivy==2.3.0,sqlite3
+requirements = python3==3.11.5,hostpython3==3.11.5,kivy==2.3.0
 
 # 플립6는 세로 화면 기준 (커버화면 + 펼친 화면 모두 세로)
 orientation = portrait
