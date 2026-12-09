@@ -1,3 +1,12 @@
+      - name: Pre-install Android SDK
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          cd ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmd.zip
+          unzip -q cmd.zip
+          mv cmdline-tools latest
+          yes | latest/bin/sdkmanager --licenses > /dev/null
+          latest/bin/sdkmanager "build-tools;34.0.0" "platforms;android-33"
 name: Build APK
 on:
   push:
