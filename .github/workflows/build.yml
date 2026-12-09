@@ -34,6 +34,9 @@ jobs:
           mv cmdline-tools latest
           yes | latest/bin/sdkmanager --licenses > /dev/null
           latest/bin/sdkmanager "build-tools;34.0.0" "platforms;android-33"
+          mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
+          ln -sf ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+          ln -sf ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/avdmanager ~/.buildozer/android/platform/android-sdk/tools/bin/avdmanager
      
       - name: Build APK
         run: buildozer -v android debug
